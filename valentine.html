@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Be My Valentine? 💘</title>
+  <style>
+    :root{
+      --bg1:#ffecf2;
+      --bg2:#ffe3ee;
+      --card:#ffffffcc;
+      --ink:#2a0b16;
+      --pink:#ff4d7d;
+      --pink2:#ff86a6;
+      --shadow: 0 20px 50px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, #fff 0%, transparent 60%),
+        radial-gradient(900px 500px at 85% 20%, #fff 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    /* Floating background hearts */
+    .bg-heart{
+      position:absolute;
+      width:18px; height:18px;
+      transform: rotate(45deg);
+      background: rgba(255, 77, 125, .18);
+      left: var(--x);
+      top: 110vh;
+      border-radius: 4px;
+      animation: floatUp linear var(--dur) infinite;
+      filter: blur(.2px);
+    }
+    .bg-heart::before, .bg-heart::after{
+      content:"";
+      position:absolute;
+      width:18px; height:18px;
+      background: inherit;
+      border-radius:50%;
+    }
+    .bg-heart::before{ left:-9px; top:0; }
+    .bg-heart::after{ left:0; top:-9px; }
+
+    @keyframes floatUp{
+      0%{ transform:translateY(0) rotate(45deg); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform:translateY(-140vh) rotate(45deg); opacity:0; }
+    }
+
+    .card{
+      width:min(720px, 92vw);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: var(--shadow);
+      border-radius: 28px;
+      padding: 28px 22px 18px;
+      backdrop-filter: blur(10px);
+      position:relative;
+    }
+
+    .top{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 999px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+      font-weight:600;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--pink));
+      box-shadow:0 0 0 4px rgba(255,77,125,.12);
+    }
+
+    h1{
+      margin:14px 0 6px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing:-.02em;
+      line-height:1.05;
+    }
+    .sub{
+      margin:0 0 14px;
+      font-size: clamp(14px, 2vw, 18px);
+      opacity:.85;
+    }
+
+    .scene{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:center;
+    }
+    @media (max-width: 720px){
+      .scene{ grid-template-columns: 1fr; }
+    }
+
+    .illustration{
+      background: linear-gradient(180deg, #fff, #fff0);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid rgba(0,0,0,.06);
+      min-height: 250px;
+      position:relative;
+      overflow:hidden;
+    }
+    .bubble{
+      position:absolute;
+      inset:auto 14px 14px 14px;
+      padding:12px 14px;
+      border-radius: 18px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+      font-weight:650;
+    }
+    .bubble small{ display:block; font-weight:500; opacity:.7; margin-top:4px; }
+
+    .bear{
+      width: 170px;
+      height: 170px;
+      margin: 6px auto 0;
+      position:relative;
+      transform: translateY(4px);
+      animation: bob 2.6s ease-in-out infinite;
+    }
+    @keyframes bob{
+      0%,100%{ transform: translateY(4px); }
+      50%{ transform: translateY(-6px); }
+    }
+    .bear .head{
+      position:absolute; inset: 24px 28px auto 28px;
+      height: 110px;
+      background: #ffd9c8;
+      border-radius: 55px;
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,.04);
+    }
+    .ear{
+      position:absolute; width:48px; height:48px; background:#ffd9c8;
+      border-radius:50%;
+      top:10px;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,.04);
+    }
+    .ear.left{ left:22px; }
+    .ear.right{ right:22px; }
+    .ear::after{
+      content:""; position:absolute; inset:12px;
+      background:#ffb9a3; border-radius:50%;
+      opacity:.8;
+    }
+    .eye{
+      position:absolute; width:10px; height:14px; background:#2a0b16;
+      border-radius: 999px;
+      top:66px;
+    }
+    .eye.left{ left:62px; }
+    .eye.right{ right:62px; }
+    .blush{
+      position:absolute; width:18px; height:10px;
+      background: rgba(255,77,125,.35);
+      border-radius: 999px;
+      top:82px;
+      filter: blur(.2px);
+    }
+    .blush.left{ left:44px; }
+    .blush.right{ right:44px; }
+    .nose{
+      position:absolute; width:18px; height:14px;
+      background:#2a0b16;
+      border-radius: 0 0 8px 8px;
+      top:82px; left:50%;
+      transform: translateX(-50%);
+    }
+    .mouth{
+      position:absolute; width:44px; height:22px;
+      border: 3px solid transparent;
+      border-bottom-color: #2a0b16;
+      border-radius: 0 0 999px 999px;
+      top:90px; left:50%;
+      transform: translateX(-50%);
+      opacity:.9;
+    }
+    .heart{
+      position:absolute;
+      width: 62px; height: 62px;
+      left: 50%;
+      top: 140px;
+      transform: translateX(-50%) rotate(45deg);
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      border-radius: 12px;
+      box-shadow: 0 18px 36px rgba(255,77,125,.25);
+      animation: pulse 1.25s ease-in-out infinite;
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:62px;height:62px;border-radius:50%;
+      background: inherit;
+    }
+    .heart::before{ left:-31px; top:0; }
+    .heart::after{ left:0; top:-31px; }
+    @keyframes pulse{
+      0%,100%{ transform: translateX(-50%) rotate(45deg) scale(1); }
+      50%{ transform: translateX(-50%) rotate(45deg) scale(1.08); }
+    }
+
+    .panel{
+      background:#fff;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 12px 26px rgba(0,0,0,.08);
+    }
+    .question{
+      font-size: clamp(18px, 2.2vw, 22px);
+      margin: 0 0 10px;
+      font-weight: 750;
+      letter-spacing: -.01em;
+    }
+    .hint{
+      margin: 0 0 12px;
+      opacity:.8;
+      font-size: 14px;
+      line-height:1.35;
+    }
+
+    .btnRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:center;
+    }
+    button{
+      appearance:none;
+      border:none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      user-select:none;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+    .yes{
+      background: linear-gradient(135deg, var(--pink), var(--pink2));
+      color:#fff;
+      box-shadow: 0 14px 28px rgba(255,77,125,.28);
+    }
+    .yes:hover{ transform: translateY(-1px); }
+    .no{
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(0,0,0,.10);
+      box-shadow: 0 12px 22px rgba(0,0,0,.10);
+      position:relative;
+    }
+    .no:hover{ transform: translateY(-1px); }
+
+    .tinyLink{
+      margin-left:auto;
+      font-size: 13px;
+      opacity:.75;
+      text-decoration: underline;
+      cursor:pointer;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+    .tinyLink:hover{ opacity:1; background: rgba(0,0,0,.04); }
+
+    .footer{
+      margin-top: 14px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      font-size: 13px;
+      opacity:.75;
+      flex-wrap:wrap;
+    }
+    .toast{
+      position:fixed;
+      left:50%; bottom:18px;
+      transform:translateX(-50%);
+      background:#fff;
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 18px 46px rgba(0,0,0,.18);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display:none;
+      max-width: min(560px, 92vw);
+    }
+    .toast.show{ display:block; animation: pop .22s ease-out; }
+    @keyframes pop{ from{ transform:translateX(-50%) translateY(10px); opacity:0; } to{ transform:translateX(-50%) translateY(0); opacity:1; } }
+
+    /* Confetti hearts */
+    .confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      display:none;
+    }
+    .confetti.show{ display:block; }
+    .confetti .piece{
+      position:absolute;
+      width:14px;height:14px;
+      transform:rotate(45deg);
+      background: rgba(255, 77, 125, .9);
+      border-radius: 3px;
+      animation: fall 1.6s ease-in forwards;
+    }
+    .confetti .piece::before,.confetti .piece::after{
+      content:"";
+      position:absolute;
+      width:14px;height:14px;border-radius:50%;
+      background: inherit;
+    }
+    .confetti .piece::before{ left:-7px; top:0; }
+    .confetti .piece::after{ left:0; top:-7px; }
+    @keyframes fall{
+      to{
+        transform: translate(var(--dx), 110vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    .modalBackdrop{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background: rgba(0,0,0,.35);
+      padding: 18px;
+    }
+    .modalBackdrop.show{ display:grid; }
+    .modal{
+      width:min(560px, 96vw);
+      background:#fff;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 70px rgba(0,0,0,.25);
+      border: 1px solid rgba(0,0,0,.08);
+    }
+    .modal h2{
+      margin: 0 0 8px;
+      letter-spacing:-.02em;
+    }
+    .modal p{ margin: 0 0 12px; opacity:.85; line-height:1.4; }
+    .modal .actions{ display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+    .ghost{
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      box-shadow: 0 12px 24px rgba(0,0,0,.10);
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- background hearts -->
+  <div id="bg"></div>
+
+  <main class="card" aria-live="polite">
+    <div class="top">
+      <div class="badge"><span class="dot"></span> Valentine Mode: ON</div>
+      <div class="badge">💌 A tiny message from me</div>
+    </div>
+
+    <h1 id="headline">Hey you… 💘</h1>
+    <p class="sub" id="subline">I have an important question, and a suspiciously cute bear to help me ask it.</p>
+
+    <section class="scene">
+      <div class="illustration" aria-hidden="true">
+        <div class="bear">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="head">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+          </div>
+          <div class="heart"></div>
+        </div>
+        <div class="bubble" id="bubble">
+          I practiced this in the mirror. Twice. 😳
+          <small>(Okay… five times.)</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="question" id="question">Will you be my Valentine? 💝</p>
+        <p class="hint" id="hint">
+          Press “Yes” to activate maximum cute mode.  
+          Press “No” to… uh… meet the “dramatic-romcom” button.
+        </p>
+
+        <div class="btnRow" id="btnRow">
+          <button class="yes" id="yesBtn">Yes 💖</button>
+          <button class="no" id="noBtn">No 🙈</button>
+          <span class="tinyLink" id="seriousNo">No, I’m serious</span>
+        </div>
+
+        <div class="footer">
+          <span id="counter">No-button attempts: 0</span>
+          <span>Tip: try hovering “No” 😅</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="confetti" id="confetti"></div>
+
+  <div class="modalBackdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-label="Response modal">
+    <div class="modal" id="modal">
+      <h2 id="modalTitle">Title</h2>
+      <p id="modalBody">Body</p>
+      <div class="actions">
+        <button class="ghost" id="closeModal">Close</button>
+        <button class="yes" id="modalYes">Okay 💗</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Helpers ----------
+    const $ = (s) => document.querySelector(s);
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    // ---------- Background hearts ----------
+    const bg = $("#bg");
+    for (let i = 0; i < 22; i++){
+      const h = document.createElement("div");
+      h.className = "bg-heart";
+      h.style.setProperty("--x", `${Math.round(rand(0, 100))}vw`);
+      h.style.setProperty("--dur", `${rand(8, 16).toFixed(2)}s`);
+      h.style.animationDelay = `${rand(0, 10).toFixed(2)}s`;
+      h.style.opacity = rand(.35, .9).toFixed(2);
+      h.style.transform = `rotate(45deg) scale(${rand(.7, 1.4).toFixed(2)})`;
+      bg.appendChild(h);
+    }
+
+    // ---------- UI elements ----------
+    const yesBtn = $("#yesBtn");
+    const noBtn = $("#noBtn");
+    const seriousNo = $("#seriousNo");
+    const counter = $("#counter");
+    const toast = $("#toast");
+    const bubble = $("#bubble");
+
+    const modalBackdrop = $("#modalBackdrop");
+    const modalTitle = $("#modalTitle");
+    const modalBody = $("#modalBody");
+    const closeModal = $("#closeModal");
+    const modalYes = $("#modalYes");
+
+    const confetti = $("#confetti");
+
+    let noAttempts = 0;
+
+    const noLines = [
+      "Nope! The “No” button is shy. 😳",
+      "It’s doing parkour! 🏃‍♂️💨",
+      "Nice try. The button said ‘not today’. 😅",
+      "Plot twist: it moved. Again. 🎬",
+      "The “No” button has trust issues. 🤨"
+    ];
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function openModal(title, body, yesLabel="Okay 💗"){
+      modalTitle.textContent = title;
+      modalBody.textContent = body;
+      modalYes.textContent = yesLabel;
+      modalBackdrop.classList.add("show");
+      modalYes.focus();
+    }
+
+    function closeTheModal(){
+      modalBackdrop.classList.remove("show");
+      yesBtn.focus();
+    }
+
+    closeModal.addEventListener("click", closeTheModal);
+    modalYes.addEventListener("click", closeTheModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeTheModal();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("show")) closeTheModal();
+    });
+
+    // ---------- Confetti hearts ----------
+    function launchConfetti(){
+      confetti.innerHTML = "";
+      confetti.classList.add("show");
+      const pieces = 70;
+      for (let i = 0; i < pieces; i++){
+        const p = document.createElement("div");
+        p.className = "piece";
+        p.style.left = `${rand(0, 100)}vw`;
+        p.style.top = `${rand(-10, 10)}vh`;
+        p.style.opacity = rand(.65, 1).toFixed(2);
+        p.style.transform = `rotate(45deg) scale(${rand(.7, 1.3).toFixed(2)})`;
+        p.style.setProperty("--dx", `${rand(-25, 25).toFixed(1)}vw`);
+        p.style.animationDelay = `${rand(0, .35).toFixed(2)}s`;
+        // small hue variety without picking exact colors:
+        const hue = Math.round(rand(330, 360)); // pink/red range
+        p.style.background = `hsla(${hue}, 100%, 65%, .95)`;
+        confetti.appendChild(p);
+      }
+      setTimeout(() => confetti.classList.remove("show"), 1800);
+    }
+
+    // ---------- “No” button playful behavior ----------
+    function moveNoButton(){
+      noAttempts++;
+      counter.textContent = `No-button attempts: ${noAttempts}`;
+
+      // Keep it playful, not impossible. It just dodges.
+      const row = $("#btnRow");
+      const rect = row.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      // Compute a new translate within the row bounds
+      const maxX = Math.max(0, rect.width - btnRect.width);
+      const maxY = 36; // small vertical hop
+      const x = rand(0, maxX);
+      const y = rand(-maxY, maxY);
+
+      noBtn.style.position = "relative";
+      noBtn.style.left = "0px";
+      noBtn.style.top = "0px";
+      noBtn.style.transform = `translate(${x - maxX/2}px, ${y}px)`;
+
+      bubble.innerHTML = noAttempts % 2
+        ? `Your finger: ❌ <br><small>The “No” button: 🏃‍♀️💨</small>`
+        : `It’s not you… it’s the button. 😅<br><small>(Okay maybe it’s a little you.)</small>`;
+
+      showToast(noLines[(noAttempts - 1) % noLines.length]);
+
+      // After a few tries, gently guide to the respectful option
+      if (noAttempts === 4){
+        showToast("If you truly mean ‘No’, tap “No, I’m serious”. 💛");
+      }
+    }
+
+    // Dodge on hover + on click
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    // ---------- Yes flow ----------
+    yesBtn.addEventListener("click", () => {
+      launchConfetti();
+      $("#headline").textContent = "YAY!! 💘💘💘";
+      $("#subline").textContent = "Congratulations. You just made my whole day.";
+      $("#question").textContent = "It’s a date! 🥰";
+      $("#hint").textContent = "Now I owe you something sweet (and maybe snacks).";
+      bubble.innerHTML = "I’m smiling like an idiot right now. <small>(Respectfully.)</small>";
+      openModal(
+        "Best. Answer. Ever. 💖",
+        "Officially locked in: Valentine’s date with me. Now tell me… flowers, chocolate, or both? 😄",
+        "Both 😌"
+      );
+    });
+
+    // ---------- Serious No flow (respectful) ----------
+    seriousNo.addEventListener("click", () => {
+      openModal(
+        "All good 💛",
+        "Thanks for being honest. I still appreciate you a lot — and I’m glad you checked the ‘serious’ option.",
+        "Okay 🤍"
+      );
+    });
+
+    // Keep “No” button from being stuck translated forever on resize
+    window.addEventListener("resize", () => {
+      noBtn.style.transform = "translate(0px, 0px)";
+    });
+  </script>
+</body>
+</html>
